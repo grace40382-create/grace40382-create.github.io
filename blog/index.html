@@ -141,7 +141,7 @@
     <section aria-labelledby="latest-title">
       <div class="section-head">
         <h2 id="latest-title">최신 리서치</h2>
-        <span class="section-sub">총 5개 항목</span>
+        <span class="section-sub" id="cardCount">총 5개 항목</span>
       </div>
       <div class="article-grid" id="cards">
 
@@ -217,6 +217,7 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.nav-tab[data-filter]'));
   var items = Array.prototype.slice.call(document.querySelectorAll('.filter-item'));
   var empty = document.getElementById('homeEmpty');
+  var countEl = document.getElementById('cardCount');
 
   function apply(cat) {
     var count = 0;
@@ -224,7 +225,7 @@
       var cats = (el.getAttribute('data-cats') || '').split('|');
       var show = cat === 'all' || cats.indexOf(cat) !== -1;
       el.classList.toggle('is-hidden', !show);
-      if (show) count++;
+      if (show && el.classList.contains('post-card')) count++;
     });
     tabs.forEach(function (t) {
       var active = t.getAttribute('data-filter') === cat;
@@ -232,6 +233,7 @@
       t.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     empty.hidden = count !== 0;
+    if (countEl) countEl.textContent = cat === 'all' ? '총 ' + count + '개 항목' : cat + ' · ' + count + '개 항목';
   }
 
   tabs.forEach(function (t) {
