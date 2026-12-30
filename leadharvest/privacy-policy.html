@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadHarvest — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #0B1116;
+    --panel: #101A22;
+    --border: #1E303D;
+    --text: #E8F2F7;
+    --muted: #8AA3B2;
+    --emerald: #10B981;
+    --emerald-hi: #34D399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(900px 340px at 110% -10%, rgba(16,185,129,0.14), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 48px 22px 72px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    background: linear-gradient(135deg, #34D399, #10B981);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 22px; color: #04241A;
+  }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.3px; }
+  .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; color: var(--emerald-hi); }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { color: #D7E4EC; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--emerald-hi); }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 18px 0;
+  }
+  .summary-list { margin: 8px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+  code { background: #0A1218; border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 13.5px; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">L</div>
+    <div>
+      <h1>LeadHarvest — Privacy Policy</h1>
+    </div>
+  </header>
+  <p class="subtitle">Effective date: December 30, 2026 · Applies to the LeadHarvest Chrome Extension (Manifest V3), version 1.0.0</p>
+
+  <div class="card">
+    <strong>The short version:</strong> LeadHarvest is a browser extension that helps you build B2B lead lists from publicly visible Google Maps business listings and public business websites.
+    <strong>We do not run a backend server, and we do not collect, receive, sell, or share your data.</strong>
+    Everything you collect is stored locally in your own browser profile (<code>chrome.storage.local</code>).
+  </div>
+
+  <h2>1. Who we are</h2>
+  <p>LeadHarvest ("the Extension", "we", "us") is operated by the LeadHarvest developer as an independent software product. For any privacy questions or requests, contact us at <a href="mailto:grace40382@gmail.com">grace40382@gmail.com</a>.</p>
+
+  <h2>2. Information we do NOT collect</h2>
+  <p>We do not operate a server that receives your data, and we do not collect any of the following:</p>
+  <ul>
+    <li>No account registration, name, phone number, or mailing address is requested by the Extension.</li>
+    <li>No health, financial, authentication, or personal communications data.</li>
+    <li>No browsing history or user activity analytics are sent to us.</li>
+    <li>No advertising identifiers or tracking pixels are embedded in the Extension.</li>
+    <li>No data is sold, rented, or shared with data brokers or advertisers.</li>
+  </ul>
+
+  <h2>3. Data stored locally in your browser</h2>
+  <p>The following data is saved only on your device, inside your Chrome browser profile, using the <code>chrome.storage.local</code> API:</p>
+  <table>
+    <thead><tr><th>Data</th><th>Purpose</th><th>Where it goes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Collected lead list (business name, category, rating, review count, phone, address, website, Google Maps URL, public emails and social profile links found on the business's website, lead score and tags)</td>
+        <td>Shown in the popup preview and included in CSV/JSON exports you request</td>
+        <td>Stored locally only. Never sent to the developer.</td>
+      </tr>
+      <tr>
+        <td>License key cache (masked key, validation timestamp, 7-day offline grace expiration, optional customer name returned by the license API)</td>
+        <td>To unlock Pro features and allow up to 7 days of offline use</td>
+        <td>Stored locally. The license key is sent directly from your browser to LemonSqueezy for validation (see Section 5).</td>
+      </tr>
+      <tr>
+        <td>App settings (e.g., Demo Pro test switch)</td>
+        <td>Local testing preference</td>
+        <td>Stored locally only.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>You can delete this data at any time with the Extension's <strong>Clear</strong> button (leads), the <strong>Deactivate license</strong> button, by clearing extension data in Chrome, or by uninstalling the Extension (which removes all <code>chrome.storage.local</code> data).</p>
+
+  <h2>4. How the Extension uses the permissions it requests</h2>
+  <ul>
+    <li><strong>Google Maps pages (<code>https://www.google.com/maps/*</code>)</strong> — the Extension reads publicly visible business cards from the Google Maps search results list you already have open (business name, category, rating, review count, phone, address, website link, Maps URL). It does not log in, modify, or post anything on Google Maps.</li>
+    <li><strong>Other websites (<code>https://*/*</code>, <code>http://*/*</code>)</strong> — when you explicitly click <strong>Enrich Emails</strong>, the Extension fetches the lead's public business homepage and publicly linked contact/about pages (or common public paths such as <code>/contact</code>, <code>/contact-us</code>, <code>/about</code>) directly from your browser, with cookies and credentials omitted, to extract publicly published business email addresses and social profile links. This processing happens in your browser; no fetched page or extracted contact is transmitted to the developer.</li>
+    <li><strong>`storage`</strong> — to save your lead list, license cache and settings locally.</li>
+    <li><strong>`activeTab` / `scripting`</strong> — to confirm the active tab is a Google Maps results page and to inject the extractor script when needed.</li>
+    <li><strong>`downloads`</strong> — to save the CSV or JSON file you request to your computer.</li>
+  </ul>
+
+  <h2>5. Third-party services</h2>
+  <p><strong>LemonSqueezy (license validation).</strong> If you enter a Pro license key, your browser sends that key and standard request metadata directly to LemonSqueezy's license API (<code>https://api.lemonsqueezy.com/v1/licenses/validate</code>) to verify that the license is valid and active. LemonSqueezy processes that request under its own privacy policy (<a href="https://www.lemonsqueezy.com/privacy" rel="noopener">lemonsqueezy.com/privacy</a>). We do not receive or store your license key on any server.</p>
+  <p><strong>Payment processing.</strong> Purchases of Pro licenses are completed on LemonSqueezy's checkout pages. Payment details are entered on LemonSqueezy's site and are never seen or stored by the Extension.</p>
+  <p><strong>Google Maps &amp; business websites.</strong> When you use the Extension, your browser makes ordinary requests to Google Maps (the page you are viewing) and to public business websites you choose to enrich. Those sites' own privacy policies apply to those requests.</p>
+  <p>We do not share any data with any other third parties. We do not use analytics or advertising SDKs.</p>
+
+  <h2>6. Data retention and deletion</h2>
+  <p>Because data lives in your browser, you control retention. Local data remains until you clear it, clear the Extension's storage, or uninstall the Extension. We hold no copy of your data and therefore have nothing to delete on our side.</p>
+
+  <h2>7. Security</h2>
+  <p>LeadHarvest runs entirely inside the Chrome extension sandbox. Minimal permissions are requested, no remote executable code is loaded, and external requests during enrichment are made with <code>credentials: 'omit'</code> and only to public pages over HTTP(S). Keep your own device and Chrome profile secure, as local data is protected by your device's security.</p>
+
+  <h2>8. Children's privacy</h2>
+  <p>LeadHarvest is a business productivity tool intended for professional use and is not directed to children under 16. We do not knowingly collect personal information from children.</p>
+
+  <h2>9. Your rights (GDPR / UK GDPR / CCPA / 한국 개인정보보호법)</h2>
+  <p>Because we do not collect or store personal data on our servers, we generally do not hold personal data about you that would be subject to access or deletion requests. You control all local data through the Extension or Chrome settings. If you have questions about your rights or believe we hold information about you, contact <a href="mailto:grace40382@gmail.com">grace40382@gmail.com</a> and we will respond within a reasonable time (no later than 30 days). We do not sell personal information and have not sold personal information in the preceding 12 months.</p>
+  <p><strong>Your responsibility when exporting and using leads.</strong> LeadHarvest extracts publicly available business information. If you use exported data for outreach, you are responsible for complying with applicable laws such as CAN-SPAM, GDPR/PECR, Canada's CASL, and Korea's Information and Communications Network Act (정보통신망법) — including honoring opt-out requests and limiting use to legitimate business-to-business purposes.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>We may update this policy to reflect changes in the Extension's features or legal requirements. The "Effective date" at the top will be updated, and material changes will be noted in the Extension's Chrome Web Store release notes.</p>
+
+  <h2>11. Contact</h2>
+  <p>Email: <a href="mailto:grace40382@gmail.com">grace40382@gmail.com</a></p>
+
+  <footer>
+    © 2026 LeadHarvest. All rights reserved. This policy applies solely to the LeadHarvest browser extension and its popup interface.
+  </footer>
+</div>
+</body>
+</html>
