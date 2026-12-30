@@ -41,6 +41,33 @@
     color: #c9f7e3;
     margin: 0 0 28px;
   }
+  .blog-cta {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(135deg, rgba(52, 211, 153, .16), rgba(17, 26, 38, .9));
+    border: 1px solid rgba(52, 211, 153, .55);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .blog-cta:hover {
+    border-color: var(--emerald);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px rgba(52, 211, 153, .55);
+  }
+  .blog-cta-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .blog-cta-badge {
+    font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: #04120c; background: linear-gradient(135deg, #34d399, #059669);
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .blog-cta-arrow { font-size: 13px; font-weight: 700; color: var(--emerald); white-space: nowrap; }
+  .blog-cta-title { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #f4faf7; }
+  .blog-cta-desc { margin-top: 6px; font-size: 14px; color: #b7cbd9; line-height: 1.65; }
+  .blog-cta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .blog-cta-tag { font-size: 12px; font-weight: 600; color: #c9f7e3; border: 1px solid rgba(52, 211, 153, .4); border-radius: 999px; padding: 2px 9px; }
   h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 30px 0 12px; }
   .grid { display: grid; gap: 12px; }
   a.card {
@@ -83,6 +110,13 @@
     This site hosts the official privacy policies for the apps and browser extensions published by SignalLab.
     Each page explains what data (if any) a product handles, how it is stored, and how to contact us.
   </p>
+
+  <a class="blog-cta" href="/blog/">
+    <div class="blog-cta-top"><span class="blog-cta-badge">New · Blog</span><span class="blog-cta-arrow">시그널랩 리서치 바로가기 →</span></div>
+    <div class="blog-cta-title">시그널랩 리서치 — 주식 재료 일정 블로그</div>
+    <div class="blog-cta-desc">공시와 일정으로 미리 읽는 한국·글로벌 증시. 2027년 1월 주식 재료 일정 총정리 — CES·JP모건·금통위·FOMC·IPO·보호예수 해제 한눈에.</div>
+    <div class="blog-cta-tags"><span class="blog-cta-tag">재료 일정</span><span class="blog-cta-tag">공시 체크</span><span class="blog-cta-tag">시장 노트</span></div>
+  </a>
 
   <h2>Privacy Policies</h2>
   <div class="grid">
