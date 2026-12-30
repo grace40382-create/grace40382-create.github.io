@@ -80,7 +80,7 @@
     <strong>Short version:</strong> PricePulse is built to work without an account and without a server.
     Your watch list, price history and settings stay on your own device in the browser's local extension storage
     (<span class="code">chrome.storage.local</span>). We do not collect, sell, share or analyse your data.
-    The only time PricePulse contacts an external server is to validate a Pro license key with LemonSqueezy.
+    The only time PricePulse contacts an external server is to validate a Pro license key with Polar.
   </p>
 
   <h2>1. Who we are</h2>
@@ -111,7 +111,7 @@
       <td>To remember how you configured the extension.</td>
     </tr>
     <tr>
-      <td>Pro license data: your license key (stored locally), masked key for display, LemonSqueezy instance ID, the email address returned by LemonSqueezy for the license, plan, and the date of the last successful validation</td>
+      <td>Pro license data: your license key (stored locally), masked key for display, Polar device activation ID (when the benefit enables activations), the email address and name returned by Polar for the license, plan, and the date of the last successful validation</td>
       <td>To keep Pro features unlocked, to re-validate the license roughly once every 24 hours, and to allow a 7-day offline grace period.</td>
     </tr>
     <tr>
@@ -126,7 +126,7 @@
     <li>No analytics, telemetry, crash reporting, advertising identifiers, or tracking pixels.</li>
     <li>No browsing history. PricePulse only fetches the product page URLs that you yourself added to the watch list.</li>
     <li>No cookies are set or read by the extension.</li>
-    <li>No payment or card information ever reaches the extension. Payments are processed on LemonSqueezy's checkout page.</li>
+    <li>No payment or card information ever reaches the extension. Payments are processed on Polar's checkout page.</li>
   </ul>
 
   <h2>4. Network requests the extension makes</h2>
@@ -146,17 +146,21 @@
     price elements) to detect the price. It runs only in that tab, only after your click, and the result is sent to
     the extension's own background script — never to the internet.
   </p>
-  <h3>c) LemonSqueezy license validation (Pro only)</h3>
+  <h3>c) Polar license validation (Pro only)</h3>
   <p>
-    If you activate a Pro license key, the extension sends a HTTPS request to LemonSqueezy's License API
-    (<span class="code">https://api.lemonsqueezy.com/v1/licenses/validate</span>) containing your license key, the
-    license instance ID, and the product/store identifiers configured in the extension. LemonSqueezy returns
-    whether the key is valid, the license status, the plan and the email address associated with the purchase.
-    LemonSqueezy processes this request as the merchant of record under its own privacy policy
-    (<a href="https://www.lemonsqueezy.com/privacy" rel="noopener">lemonsqueezy.com/privacy</a>), which may include
+    If you activate a Pro license key, the extension sends a HTTPS request to Polar's License Keys API
+    (<span class="code">https://api.polar.sh/v1/customer-portal/license-keys/validate</span>) containing your
+    license key, the Polar organization ID and license benefit ID configured in the extension, and — when device
+    activations are enabled on the benefit — this browser's activation ID. When the benefit enables device
+    activations, the extension first calls
+    <span class="code">https://api.polar.sh/v1/customer-portal/license-keys/activate</span> once to register this
+    browser. Polar returns whether the key is valid (status “granted”), the benefit ID, any expiry date, and the
+    email address and name associated with the purchase. Polar processes this request as the merchant of record
+    under its own privacy policy
+    (<a href="https://polar.sh/legal/privacy" rel="noopener">polar.sh/legal/privacy</a>), which may include
     logging the IP address of the request. While you have an active Pro license, the extension re-validates about
     once every 24 hours; if the license server cannot be reached, Pro stays unlocked for up to 7 days using the
-    cached validation. PricePulse does not send your watch list, browsing data or page contents to LemonSqueezy.
+    cached validation. PricePulse does not send your watch list, browsing data or page contents to Polar.
   </p>
 
   <h2>5. Permissions and why they are needed</h2>
@@ -172,7 +176,7 @@
   <h2>6. Data sharing and selling</h2>
   <p>
     We do not sell, rent, trade or share your data with third parties. We do not use your data for advertising or
-    for any purpose other than operating the extension's features. Data is only transferred to LemonSqueezy when you
+    for any purpose other than operating the extension's features. Data is only transferred to Polar when you
     choose to activate a license key, as described above.
   </p>
 

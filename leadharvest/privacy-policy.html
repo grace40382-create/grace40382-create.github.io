@@ -96,7 +96,7 @@
       <tr>
         <td>License key cache (masked key, validation timestamp, 7-day offline grace expiration, optional customer name returned by the license API)</td>
         <td>To unlock Pro features and allow up to 7 days of offline use</td>
-        <td>Stored locally. The license key is sent directly from your browser to LemonSqueezy for validation (see Section 5).</td>
+        <td>Stored locally. The license key is sent directly from your browser to Polar for validation (see Section 5).</td>
       </tr>
       <tr>
         <td>App settings (e.g., Demo Pro test switch)</td>
@@ -117,8 +117,8 @@
   </ul>
 
   <h2>5. Third-party services</h2>
-  <p><strong>LemonSqueezy (license validation).</strong> If you enter a Pro license key, your browser sends that key and standard request metadata directly to LemonSqueezy's license API (<code>https://api.lemonsqueezy.com/v1/licenses/validate</code>) to verify that the license is valid and active. LemonSqueezy processes that request under its own privacy policy (<a href="https://www.lemonsqueezy.com/privacy" rel="noopener">lemonsqueezy.com/privacy</a>). We do not receive or store your license key on any server.</p>
-  <p><strong>Payment processing.</strong> Purchases of Pro licenses are completed on LemonSqueezy's checkout pages. Payment details are entered on LemonSqueezy's site and are never seen or stored by the Extension.</p>
+  <p><strong>Polar (license validation).</strong> If you enter a Pro license key, your browser sends that key and standard request metadata directly to Polar's License Keys API (<code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>) together with the Polar organization ID and license benefit ID configured in the Extension, and — when the license benefit enables device activations — an activation ID obtained once from <code>https://api.polar.sh/v1/customer-portal/license-keys/activate</code> for this browser. Polar returns whether the license is valid and active (status <code>granted</code>), its benefit ID, any expiry date, and the customer email/name on the purchase. Polar processes that request under its own privacy policy (<a href="https://polar.sh/legal/privacy" rel="noopener">polar.sh/legal/privacy</a>). We do not receive or store your license key on any server.</p>
+  <p><strong>Payment processing.</strong> Purchases of Pro licenses are completed on Polar's checkout pages (Polar acts as merchant of record). Payment details are entered on Polar's site and are never seen or stored by the Extension.</p>
   <p><strong>Google Maps &amp; business websites.</strong> When you use the Extension, your browser makes ordinary requests to Google Maps (the page you are viewing) and to public business websites you choose to enrich. Those sites' own privacy policies apply to those requests.</p>
   <p>We do not share any data with any other third parties. We do not use analytics or advertising SDKs.</p>
 
